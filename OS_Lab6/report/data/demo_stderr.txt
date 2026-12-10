@@ -1,0 +1,8 @@
+[controller pid=5828] started
+[controller input tid=20216] started
+[worker id=10 pid=11004] ready
+[worker id=10 pid=11004] child=20
+[worker id=20 pid=9044] ready
+[worker id=10 pid=11004] stopped
+[controller pid=5828] shutting down
+[worker id=20 pid=9044] stopped

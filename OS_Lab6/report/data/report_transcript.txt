@@ -1,0 +1,53 @@
+> create 10 -1
+Ok: 59352
+> create 20 10
+Ok: 45476
+> create 15 20
+Ok: 28412
+> create 1 -1
+Ok: 54840
+> exec 10 MyVar
+Ok:10: 'MyVar' not found
+> exec 10 MyVar 5
+Ok:10
+> exec 20 MyVar
+Ok:20: 'MyVar' not found
+> exec 10 MyVar
+Ok:10: 5
+> exec 20 MyVar 7
+Ok:20
+> exec 20 MyVar
+Ok:20: 7
+> ping 15
+Ok: 1
+> remove 20
+Ok
+> ping 15
+Ok: 1
+[four exec commands sent without waiting for replies]
+> exec 1 A 1
+> exec 15 B 2
+> exec 1 A
+> exec 15 B
+Ok:1
+Ok:1: 1
+Ok:15
+Ok:15: 2
+> create 40 1
+Ok: 56264
+> create 41 40
+Ok: 52740
+[force stop worker id=40 pid=56264 via TerminateProcess]
+> ping 40
+Ok: 0
+> ping 41
+Ok: 0
+> ping 10
+Ok: 1
+> ping 1
+Ok: 1
+> exec 41 B
+Error:41: Node is unavailable
+> quit
+[controller exit code: 0]
+[all created worker processes stopped]

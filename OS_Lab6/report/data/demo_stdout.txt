@@ -1,0 +1,7 @@
+Ok: 11004
+Ok: 9044
+Ok:10
+Ok:20: 'MyVar' not found
+Ok: 1
+Ok
+Ok: 1
