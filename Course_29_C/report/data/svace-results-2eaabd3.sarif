@@ -1,0 +1,191 @@
+{
+    "properties": {
+        "artifacts_count": 0,
+        "branch_id": "01a2886c-140b-7b96-93ad-23b85347be2a",
+        "branch_name": "variant29-c",
+        "checkers_config_id": "efe5ee3e-e889-4ff4-8a52-1d68c0c00b94",
+        "checkers_config_name": "Svace version 5.x.x",
+        "checkers_config_version": "Svace version 5.0.251220 (git rev e2d00ad8d6253e98fe45ebe958335da46bee0517 2025-12-23 00:50:29 +0300)",
+        "project_id": "01a285c4-8480-7dbb-a632-7192b3f75817",
+        "project_name": "svace-test-student-sevbelkin",
+        "snapshot_id": "01a28882-8e6e-76a7-8e1c-33513b276df2",
+        "snapshot_name": "2eaabd3e",
+        "warnings_count": 1
+    },
+    "version": "2.1.0",
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "runs": [
+        {
+            "tool": {
+                "driver": {
+                    "informationUri": "https://svacer.ispras.ru/mediawiki",
+                    "name": "Svacer",
+                    "rules": [
+                        {
+                            "properties": {
+                                "cwe": [
+                                    {
+                                        "description": "The product receives input or data, but it does\n        not validate or incorrectly validates that the input has the\n        properties that are required to process the data safely and\n        correctly.",
+                                        "name": "20"
+                                    }
+                                ],
+                                "lang": "CXX",
+                                "mtid": "SvEng.T.1",
+                                "origin": "builtin",
+                                "reliability": "Low",
+                                "severity": "Minor",
+                                "svacer_checker_id": "TAINTED_PTR.MINOR",
+                                "tool": "SvEng",
+                                "warnClass": "TAINTED_PTR.MINOR"
+                            },
+                            "id": "SvEng.CXX.TAINTED_PTR.MINOR/SvEng.T.1",
+                            "name": "TAINTED_PTR.MINOR",
+                            "shortDescription": {
+                                "text": "TAINTED_PTR.MINOR"
+                            }
+                        }
+                    ],
+                    "version": "12-0-1.2026-02-05@13:38:07.bc0266be"
+                }
+            },
+            "artifacts": [
+                {
+                    "location": {
+                        "uri": "/.build/src/database.c"
+                    },
+                    "length": 0,
+                    "contents": {
+                        "text": ""
+                    }
+                }
+            ],
+            "results": [
+                {
+                    "properties": {
+                        "checker_reliability": "Low",
+                        "checker_severity": "Minor",
+                        "details": "0d7910ee0170af571a8c1c165dc9c4e1f7020c4c",
+                        "invariant": "W2dNbXOkPQVVdJ19ZLFXtQ",
+                        "lang": "CXX",
+                        "mtid": "SvEng.T.1",
+                        "origFunc": "database_open",
+                        "tags": null,
+                        "tool": "SvEng",
+                        "warnClass": "TAINTED_PTR.MINOR"
+                    },
+                    "ruleId": "SvEng.CXX.TAINTED_PTR.MINOR/SvEng.T.1",
+                    "ruleIndex": 0,
+                    "kind": "fail",
+                    "level": "note",
+                    "message": {
+                        "text": "Variable 'path' may be obtained from an untrusted source at database.c:40. The variable is used in a vulnerable operation at database.c:42 by passing as 1st parameter to function 'sqlite3_open' at database.c:42. Please double check if data is properly validated in error-prone manner"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "/.build/src/database.c",
+                                    "index": 0
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "sourceLanguage": "CXX"
+                                }
+                            },
+                            "logicalLocations": [
+                                {
+                                    "fullyQualifiedName": "database_open",
+                                    "kind": "function"
+                                }
+                            ]
+                        }
+                    ],
+                    "fingerprints": {
+                        "invariant": "W2dNbXOkPQVVdJ19ZLFXtQ"
+                    },
+                    "partialFingerprints": {
+                        "details": "0d7910ee0170af571a8c1c165dc9c4e1f7020c4c"
+                    },
+                    "codeFlows": [
+                        {
+                            "message": {
+                                "text": "vulnerable operation"
+                            },
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "location": {
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "/.build/src/database.c"
+                                                    },
+                                                    "region": {
+                                                        "startLine": 42,
+                                                        "startColumn": 9
+                                                    }
+                                                },
+                                                "message": {
+                                                    "text": "Variable 'path' is passed to function 'sqlite3_open' as 1st parameter"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "message": {
+                                        "text": "vulnerable operation"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "message": {
+                                "text": "tainted pointer"
+                            },
+                            "threadFlows": [
+                                {
+                                    "locations": [
+                                        {
+                                            "location": {
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "/.build/src/database.c"
+                                                    },
+                                                    "region": {
+                                                        "startLine": 40,
+                                                        "startColumn": 1
+                                                    }
+                                                },
+                                                "message": {
+                                                    "text": "Parameter 'path' of function 'database_open' is tainted"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "location": {
+                                                "physicalLocation": {
+                                                    "artifactLocation": {
+                                                        "uri": "/.build/src/database.c"
+                                                    },
+                                                    "region": {
+                                                        "startLine": 40,
+                                                        "startColumn": 1
+                                                    }
+                                                },
+                                                "message": {
+                                                    "text": "The parameters of database_open are considered to be potentially tainted because of aggressive taint analysis"
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "message": {
+                                        "text": "tainted pointer"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
